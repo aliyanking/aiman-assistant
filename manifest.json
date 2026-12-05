@@ -2,8 +2,10 @@
   "name": "AIMAN Personal Assistant",
   "short_name": "AIMAN",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#090d1c",
-  "theme_color": "#090d1c",
-  "description": "AIMAN — your personal AI assistant"
+  "background_color": "#0c0c1b",
+  "theme_color": "#111126",
+  "description": "AIMAN personal assistant starter app",
+  "icons": []
 }
