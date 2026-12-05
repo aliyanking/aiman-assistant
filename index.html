@@ -1,62 +1,25 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111126">
-<title>AIMAN — Your Assistant</title>
-<link rel="manifest" href="./manifest.json">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111126"><title>AIMAN</title><link rel="manifest" href="./manifest.json">
 <style>
-:root{color-scheme:dark;--bg:#0c0c1b;--panel:#17172b;--line:#30304b;--accent:#9b7bff;--text:#f4f2ff;--muted:#aaa7c2}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#24204b,var(--bg) 55%);color:var(--text);font:16px system-ui,sans-serif;min-height:100vh}
-.app{max-width:760px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:16px}
-header{display:flex;align-items:center;gap:12px;padding:12px 4px 18px}.orb{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#a78bfa,#4f46e5);font-size:24px;box-shadow:0 0 28px #8b5cf677}
-h1{font-size:22px;margin:0} .sub{font-size:12px;color:var(--muted)}#status{margin-left:auto;font-size:12px;color:#b8f3cb}
-.notice{background:#211d3c;border:1px solid #51447e;border-radius:14px;padding:12px;color:#ddd5ff;font-size:13px;line-height:1.45;margin-bottom:12px}
-#chat{flex:1;min-height:300px;max-height:62vh;overflow:auto;background:#111124aa;border:1px solid var(--line);border-radius:18px;padding:14px}
-.msg{max-width:88%;padding:11px 14px;border-radius:16px;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4}
-.bot{background:#242440;border:1px solid #38385b;margin-right:auto}.user{background:#5944a6;margin-left:auto}
-.controls{display:flex;gap:8px;margin-top:12px}.controls input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--text);font-size:16px}
-button{border:0;border-radius:13px;background:var(--accent);color:white;font-weight:650;padding:12px 15px;font-size:14px;cursor:pointer}button:disabled{opacity:.5}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tools button{background:#292744;border:1px solid #454064}.tools button.active{background:#5944a6}
-footer{color:var(--muted);font-size:11px;text-align:center;padding:14px 0 4px}
-</style>
-</head>
-<body><main class="app">
+:root{color-scheme:dark;--bg:#0c0c1b;--panel:#17172b;--line:#30304b;--accent:#9b7bff;--text:#f4f2ff;--muted:#aaa7c2}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#24204b,var(--bg) 55%);color:var(--text);font:16px system-ui,sans-serif;min-height:100vh}.app{max-width:760px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:16px}header{display:flex;align-items:center;gap:12px;padding:12px 4px 18px}.orb{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#a78bfa,#4f46e5);font-size:24px}h1{font-size:22px;margin:0}.sub{font-size:12px;color:var(--muted)}#status{margin-left:auto;font-size:12px}.notice,#settings{background:#211d3c;border:1px solid #51447e;border-radius:14px;padding:12px;margin-bottom:12px}#settings{background:var(--panel);border-color:var(--line)}label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}#apiKey{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);font-size:16px}.settingsRow,.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}#connection{font-size:12px;color:var(--muted);align-self:center}#chat{flex:1;min-height:300px;max-height:55vh;overflow:auto;background:#111124aa;border:1px solid var(--line);border-radius:18px;padding:14px}.msg{max-width:88%;padding:11px 14px;border-radius:16px;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4}.bot{background:#242440;border:1px solid #38385b;margin-right:auto}.user{background:#5944a6;margin-left:auto}.controls{display:flex;gap:8px;margin-top:12px}.controls input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--text);font-size:16px}button{border:0;border-radius:13px;background:var(--accent);color:white;font-weight:650;padding:12px 15px;font-size:14px}button:disabled{opacity:.5}.tools button{background:#292744;border:1px solid #454064}footer{color:var(--muted);font-size:11px;text-align:center;padding:14px 0 4px}
+</style></head><body><main class="app">
 <header><div class="orb">✦</div><div><h1>AIMAN</h1><div class="sub">Your personal assistant</div></div><div id="status">● Ready</div></header>
-<div class="notice">Boss, I'm here. This is the working starter version. I can respond to basic commands now; connecting a real AI brain is the next development step.</div>
-<section id="chat" aria-live="polite"><div class="msg bot">Assalam-o-alaikum, Boss! I'm AIMAN. Type a message below or try “help”.</div></section>
+<div class="notice">Assalam-o-alaikum, Boss! I'm AIMAN. Add your private local API key below to enable real AI chat.</div>
+<section id="settings"><label for="apiKey">FreeLLMAPI unified key (stored only in this browser tab session)</label><input id="apiKey" type="password" autocomplete="off" placeholder="Paste your freellmapi key here"><div class="settingsRow"><button id="saveKey" type="button">Save key for this session</button><button id="forgetKey" type="button">Forget key</button><span id="connection">Not connected</span></div></section>
+<section id="chat" aria-live="polite"><div class="msg bot">Assalam-o-alaikum, Boss! I'm AIMAN. Once your key is saved, send me a message.</div></section>
 <form id="form" class="controls"><input id="message" autocomplete="off" placeholder="Message AIMAN…" aria-label="Message AIMAN"><button id="send" type="submit">Send</button></form>
-<div class="tools">
-<button type="button" id="mic">🎙 Voice input</button>
-<button type="button" id="speak">🔊 Read last reply</button>
-<button type="button" id="clear">Clear chat</button>
-<button type="button" id="help">Help</button>
-</div>
-<footer>AIMAN Starter • Basic local replies • Internet AI connection not configured yet</footer>
-</main>
+<div class="tools"><button type="button" id="mic">🎙 Voice input</button><button type="button" id="speak">🔊 Read last reply</button><button type="button" id="clear">Clear chat</button></div>
+<footer>AIMAN • Real AI via your local FreeLLMAPI server • Keep Termux running</footer></main>
 <script>
-const chat=document.getElementById('chat'),form=document.getElementById('form'),input=document.getElementById('message'),statusEl=document.getElementById('status');
-let lastReply="Assalam-o-alaikum, Boss! I'm AIMAN.";
-function add(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;chat.appendChild(el);chat.scrollTop=chat.scrollHeight;return el}
-function replyFor(raw){
- const t=raw.toLowerCase().trim();
- if(!t)return "Boss, please type a message.";
- if(/\b(hi|hello|salam|assalam|hey)\b/.test(t))return "Wa-alaikum-assalam, Boss! How can I help you?";
- if(t.includes('your name')||t.includes('who are you'))return "I'm AIMAN, your personal assistant. I'll call you Boss.";
- if(t==='help'||t.includes('what can you do'))return "I can respond to basic commands in this starter version. Try: time, date, open YouTube, open Google, or hello. A real AI model and phone-control features still need to be connected.";
- if(t.includes('time'))return "Boss, the time on your device is "+new Date().toLocaleTimeString()+".";
- if(t.includes('date')||t.includes('day'))return "Boss, today is "+new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'})+".";
- if(t.includes('open youtube')){window.open('https://m.youtube.com/','_blank','noopener');return "Opening YouTube, Boss. If it didn't open, allow pop-ups or tap the link: https://m.youtube.com/";}
- if(t.includes('open google')){window.open('https://www.google.com/','_blank','noopener');return "Opening Google, Boss. If it didn't open, allow pop-ups or tap https://www.google.com/";}
- if(t.includes('thank'))return "You're welcome, Boss! ❤️";
- return "I received your message, Boss: “"+raw+"”. My real AI brain isn't connected yet. For now, try “help”, “time”, “date”, “open YouTube”, or “open Google”.";
-}
-form.addEventListener('submit',e=>{e.preventDefault();const text=input.value.trim();if(!text)return;add(text,'user');input.value='';statusEl.textContent='● Thinking';document.getElementById('send').disabled=true;setTimeout(()=>{lastReply=replyFor(text);add(lastReply,'bot');statusEl.textContent='● Ready';document.getElementById('send').disabled=false;},250)});
-document.getElementById('clear').addEventListener('click',()=>{chat.innerHTML='';lastReply='';add('Chat cleared, Boss. What would you like to do?','bot')});
-document.getElementById('help').addEventListener('click',()=>{lastReply=replyFor('help');add(lastReply,'bot')});
-document.getElementById('speak').addEventListener('click',()=>{if(!lastReply){add('There is no reply to read yet, Boss.','bot');return}if(!('speechSynthesis'in window)){add('Speech playback is not supported by this browser.','bot');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastReply);u.lang='en-US';speechSynthesis.speak(u)});
-document.getElementById('mic').addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('Voice recognition is not supported in this browser. Try Chrome, Boss.','bot');return}const rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.onstart=()=>statusEl.textContent='● Listening';rec.onerror=()=>statusEl.textContent='● Ready';rec.onend=()=>statusEl.textContent='● Ready';rec.onresult=e=>{input.value=e.results[0][0].transcript;form.requestSubmit()};rec.start()});
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());
+const API_URL='http://localhost:3001/v1/chat/completions',chat=document.getElementById('chat'),form=document.getElementById('form'),input=document.getElementById('message'),statusEl=document.getElementById('status'),keyInput=document.getElementById('apiKey'),connection=document.getElementById('connection');let lastReply="Assalam-o-alaikum, Boss!",history=[];
+function add(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;chat.appendChild(el);chat.scrollTop=chat.scrollHeight}
+function key(){return sessionStorage.getItem('aiman_local_api_key')||''}
+document.getElementById('saveKey').onclick=()=>{const k=keyInput.value.trim();if(!k){connection.textContent='Paste your key first';return}sessionStorage.setItem('aiman_local_api_key',k);keyInput.value='';connection.textContent='Key saved for this tab session';add('API key saved in this browser session, Boss.','bot')};
+document.getElementById('forgetKey').onclick=()=>{sessionStorage.removeItem('aiman_local_api_key');keyInput.value='';connection.textContent='Key forgotten';add('Saved key cleared from this tab session, Boss.','bot')};
+if(key())connection.textContent='Key available in this tab session';
+form.addEventListener('submit',async e=>{e.preventDefault();const text=input.value.trim();if(!text)return;const k=key();if(!k){add('Boss, paste your unified API key above and press Save key first.','bot');return}add(text,'user');input.value='';statusEl.textContent='● Thinking';document.getElementById('send').disabled=true;history.push({role:'user',content:text});try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+k},body:JSON.stringify({model:'auto',messages:[{role:'system',content:"You are AIMAN, a warm, capable female personal AI assistant. Address the user as Boss. Reply naturally in the language the user uses, including Urdu/Hinglish when appropriate. Be helpful, honest and concise. Never claim to control the phone unless a permitted feature actually does so."},...history]})});const d=await r.json();if(!r.ok)throw new Error(d?.error?.message||d?.message||('HTTP '+r.status));const a=d?.choices?.[0]?.message?.content;if(!a)throw new Error('API returned no message content');lastReply=typeof a==='string'?a:JSON.stringify(a);history.push({role:'assistant',content:lastReply});if(history.length>24)history=history.slice(-24);add(lastReply,'bot');statusEl.textContent='● Connected'}catch(err){history.pop();lastReply='AI connection failed: '+err.message+'. Check Termux server and localhost:3001.';add(lastReply,'bot');statusEl.textContent='● Connection error'}finally{document.getElementById('send').disabled=false}});
+document.getElementById('clear').onclick=()=>{chat.innerHTML='';history=[];lastReply='';add('Chat cleared, Boss. What would you like to do?','bot')};
+document.getElementById('speak').onclick=()=>{if(!lastReply)return;if(!('speechSynthesis'in window)){add('Speech playback not supported in this browser.','bot');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastReply);u.lang='en-US';speechSynthesis.speak(u)};
+document.getElementById('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('Voice recognition is not supported here. Try Chrome, Boss.','bot');return}const rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.onstart=()=>statusEl.textContent='● Listening';rec.onerror=()=>statusEl.textContent='● Ready';rec.onend=()=>statusEl.textContent='● Ready';rec.onresult=e=>{input.value=e.results[0][0].transcript;form.requestSubmit()};rec.start()};
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
